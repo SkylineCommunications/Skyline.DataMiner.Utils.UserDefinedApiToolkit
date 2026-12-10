@@ -132,5 +132,47 @@
 			var parentSchema = (OpenApiSchemaReference)registeredParameterSchema.Properties![nameof(TestFiles.Parameter.Parent)];
 			parentSchema.Reference.Id.Should().Be(nameof(TestFiles.Profile));
 		}
+
+		[TestMethod]
+		public void GetOrRegisterSchema_ClosedGenericTypes_RegistersDistinctValidComponentsWithCorrectItemTypes()
+		{
+			var doc = CreateDocument();
+			var registry = new ComponentRegistry(doc);
+
+			var productReference = registry.GetOrRegisterSchema(typeof(TestFiles.CollectionResponse<TestFiles.Product>))
+				.Should().BeOfType<OpenApiSchemaReference>().Subject;
+			var orderReference = registry.GetOrRegisterSchema(typeof(TestFiles.CollectionResponse<TestFiles.Order>))
+				.Should().BeOfType<OpenApiSchemaReference>().Subject;
+
+			productReference.Reference.Id.Should().NotBe(orderReference.Reference.Id);
+			productReference.Reference.Id.Should().MatchRegex("^[a-zA-Z0-9\\.\\-_]+$");
+			orderReference.Reference.Id.Should().MatchRegex("^[a-zA-Z0-9\\.\\-_]+$");
+
+			var productSchema = GetComponentSchema(doc, productReference);
+			var productItems = GetCollectionItemsSchema(
+				productSchema,
+				nameof(TestFiles.CollectionResponse<TestFiles.Product>.Items));
+			productItems.Reference.Id.Should().Be(nameof(TestFiles.Product));
+
+			var orderSchema = GetComponentSchema(doc, orderReference);
+			var orderItems = GetCollectionItemsSchema(
+				orderSchema,
+				nameof(TestFiles.CollectionResponse<TestFiles.Order>.Items));
+			orderItems.Reference.Id.Should().Be(nameof(TestFiles.Order));
+		}
+
+		private static OpenApiSchema GetComponentSchema(OpenApiDocument doc, OpenApiSchemaReference reference)
+		{
+			var componentName = reference.Reference.Id;
+			componentName.Should().NotBeNullOrEmpty();
+
+			return doc.Components!.Schemas![componentName!].Should().BeOfType<OpenApiSchema>().Subject;
+		}
+
+		private static OpenApiSchemaReference GetCollectionItemsSchema(OpenApiSchema schema, string propertyName)
+		{
+			var arraySchema = schema.Properties![propertyName].Should().BeOfType<OpenApiSchema>().Subject;
+			return arraySchema.Items.Should().BeOfType<OpenApiSchemaReference>().Subject;
+		}
 	}
 }
