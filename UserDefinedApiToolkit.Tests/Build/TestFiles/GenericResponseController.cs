@@ -21,6 +21,13 @@
 		public int Number { get; set; }
 	}
 
+	public class DictionaryResponse
+	{
+		public Dictionary<string, Product> CategoryStats { get; set; } = new Dictionary<string, Product>();
+
+		public List<Product> Items { get; set; } = new List<Product>();
+	}
+
 	[ApiController]
 	[Route("v1/generic-responses")]
 	public class GenericResponseController : ControllerBase
@@ -35,6 +42,12 @@
 		public ApiResult<CollectionResponse<Order>, string> GetOrders()
 		{
 			return Ok(new CollectionResponse<Order>());
+		}
+
+		[HttpGet("dictionary")]
+		public ApiResult<DictionaryResponse, string> GetDictionary()
+		{
+			return Ok(new DictionaryResponse());
 		}
 	}
 }

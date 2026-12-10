@@ -103,6 +103,30 @@
 		}
 
 		[TestMethod]
+		public void GetOrRegisterSchema_StringKeyedDictionary_ReturnsObjectWithTypedAdditionalProperties()
+		{
+			var doc = CreateDocument();
+			var registry = new ComponentRegistry(doc);
+
+			var schema = registry.GetOrRegisterSchema(typeof(TestFiles.DictionaryResponse))
+				.Should().BeOfType<OpenApiSchemaReference>().Subject;
+			var registeredSchema = GetComponentSchema(doc, schema);
+
+			var dictionarySchema = registeredSchema.Properties![nameof(TestFiles.DictionaryResponse.CategoryStats)]
+				.Should().BeOfType<OpenApiSchema>().Subject;
+			dictionarySchema.Type.Should().Be(JsonSchemaType.Object);
+			var dictionaryValueSchema = dictionarySchema.AdditionalProperties
+				.Should().BeOfType<OpenApiSchemaReference>().Subject;
+			dictionaryValueSchema.Reference.Id.Should().Be(typeof(TestFiles.Product).FullName);
+
+			var listSchema = registeredSchema.Properties![nameof(TestFiles.DictionaryResponse.Items)]
+				.Should().BeOfType<OpenApiSchema>().Subject;
+			listSchema.Type.Should().Be(JsonSchemaType.Array);
+			var listItemSchema = listSchema.Items.Should().BeOfType<OpenApiSchemaReference>().Subject;
+			listItemSchema.Reference.Id.Should().Be(typeof(TestFiles.Product).FullName);
+		}
+
+		[TestMethod]
 		public void GetOrRegisterSchema_Null_ReturnsNull()
 		{
 			var doc = CreateDocument();

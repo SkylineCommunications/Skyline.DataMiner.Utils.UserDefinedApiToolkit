@@ -117,6 +117,23 @@
 		}
 
 		[TestMethod]
+		public void Execute_StringKeyedDictionary_GeneratesObjectSchemaWithAdditionalProperties()
+		{
+			var task = CreateTask(_outputPath, "json");
+
+			task.Execute().Should().BeTrue();
+
+			var content = File.ReadAllText(Path.Combine(_outputPath, "openapi", "openapi.json"));
+			var propertyStart = content.IndexOf("\"CategoryStats\"", StringComparison.Ordinal);
+			var nextPropertyStart = content.IndexOf("\"Items\"", propertyStart, StringComparison.Ordinal);
+			var propertyContent = content.Substring(propertyStart, nextPropertyStart - propertyStart);
+
+			propertyContent.Should().Contain("\"type\": \"object\"");
+			propertyContent.Should().Contain("\"additionalProperties\"");
+			propertyContent.Should().NotContain("\"type\": \"array\"");
+		}
+
+		[TestMethod]
 		public void Execute_SetsProjectNameAndVersionAsDocumentInfo()
 		{
 			var task = CreateTask(_outputPath, "json");

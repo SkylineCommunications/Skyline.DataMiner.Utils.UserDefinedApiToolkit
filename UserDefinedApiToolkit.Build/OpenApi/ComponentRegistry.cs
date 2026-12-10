@@ -33,6 +33,17 @@
 				return null;
 			}
 
+			// Dictionaries — return object schema with additionalProperties, recurse for the value type
+			var dictionaryValueType = GetStringDictionaryValueType(type);
+			if (dictionaryValueType is not null)
+			{
+				return new OpenApiSchema
+				{
+					Type = JsonSchemaType.Object,
+					AdditionalProperties = GetOrRegisterSchema(dictionaryValueType),
+				};
+			}
+
 			// Collections — return array schema, recurse for the element type
 			if (type.IsArray || IsGenericCollection(type))
 			{
@@ -90,6 +101,33 @@
 			}
 
 			return schema;
+		}
+
+		private static Type? GetStringDictionaryValueType(Type type)
+		{
+			var candidateTypes = new[] { type }.Concat(type.GetInterfaces());
+			foreach (var candidateType in candidateTypes)
+			{
+				if (!candidateType.IsGenericType)
+				{
+					continue;
+				}
+
+				var genericTypeDefinition = candidateType.GetGenericTypeDefinition();
+				if (genericTypeDefinition.Name != "IDictionary`2" &&
+					genericTypeDefinition.Name != "IReadOnlyDictionary`2")
+				{
+					continue;
+				}
+
+				var genericArguments = candidateType.GetGenericArguments();
+				if (String.Equals(genericArguments[0].FullName, typeof(string).FullName, StringComparison.Ordinal))
+				{
+					return genericArguments[1];
+				}
+			}
+
+			return null;
 		}
 
 		private bool IsGenericCollection(Type type)
