@@ -44,7 +44,7 @@
 			response.Content!.Should().ContainKey("application/json");
 			response.Content["application/json"].Schema.Should().BeOfType<OpenApiSchemaReference>();
 			response.Description.Should().Be("Successful response");
-			doc.Components!.Schemas.Should().ContainKey(nameof(TestFiles.SampleDto));
+			doc.Components!.Schemas.Should().ContainKey(typeof(TestFiles.SampleDto).FullName);
 		}
 
 		[TestMethod]

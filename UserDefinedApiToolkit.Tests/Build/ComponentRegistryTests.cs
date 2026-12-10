@@ -43,9 +43,9 @@
 			var schema = registry.GetOrRegisterSchema(typeof(TestFiles.SampleDto));
 
 			schema.Should().BeOfType<OpenApiSchemaReference>();
-			doc.Components!.Schemas.Should().ContainKey(nameof(TestFiles.SampleDto));
+			doc.Components!.Schemas.Should().ContainKey(typeof(TestFiles.SampleDto).FullName);
 
-			var registeredSchema = (OpenApiSchema)doc.Components!.Schemas[nameof(TestFiles.SampleDto)];
+			var registeredSchema = (OpenApiSchema)doc.Components!.Schemas[typeof(TestFiles.SampleDto).FullName!];
 			registeredSchema.Type.Should().Be(JsonSchemaType.Object);
 			registeredSchema.Properties.Should().ContainKey(nameof(TestFiles.SampleDto.Name));
 			registeredSchema.Properties.Should().ContainKey(nameof(TestFiles.SampleDto.Count));
@@ -86,7 +86,7 @@
 
 			schema.Should().BeOfType<OpenApiSchema>();
 			((OpenApiSchema)schema!).Type.Should().Be(JsonSchemaType.Array);
-			doc.Components!.Schemas.Should().ContainKey(nameof(TestFiles.SampleDto));
+			doc.Components!.Schemas.Should().ContainKey(typeof(TestFiles.SampleDto).FullName);
 		}
 
 		[TestMethod]
@@ -120,17 +120,17 @@
 			var schema = registry.GetOrRegisterSchema(typeof(TestFiles.Profile));
 
 			schema.Should().BeOfType<OpenApiSchemaReference>();
-			doc.Components!.Schemas.Should().ContainKey(nameof(TestFiles.Profile));
-			doc.Components!.Schemas.Should().ContainKey(nameof(TestFiles.Parameter));
+			doc.Components!.Schemas.Should().ContainKey(typeof(TestFiles.Profile).FullName);
+			doc.Components!.Schemas.Should().ContainKey(typeof(TestFiles.Parameter).FullName);
 
-			var profileSchema = (OpenApiSchema)doc.Components!.Schemas[nameof(TestFiles.Profile)];
+			var profileSchema = (OpenApiSchema)doc.Components!.Schemas[typeof(TestFiles.Profile).FullName!];
 			var parametersArraySchema = (OpenApiSchema)profileSchema.Properties![nameof(TestFiles.Profile.Parameters)];
 			var parameterSchema = (OpenApiSchemaReference)parametersArraySchema.Items!;
-			parameterSchema.Reference.Id.Should().Be(nameof(TestFiles.Parameter));
+			parameterSchema.Reference.Id.Should().Be(typeof(TestFiles.Parameter).FullName);
 
-			var registeredParameterSchema = (OpenApiSchema)doc.Components!.Schemas[nameof(TestFiles.Parameter)];
+			var registeredParameterSchema = (OpenApiSchema)doc.Components!.Schemas[typeof(TestFiles.Parameter).FullName!];
 			var parentSchema = (OpenApiSchemaReference)registeredParameterSchema.Properties![nameof(TestFiles.Parameter.Parent)];
-			parentSchema.Reference.Id.Should().Be(nameof(TestFiles.Profile));
+			parentSchema.Reference.Id.Should().Be(typeof(TestFiles.Profile).FullName);
 		}
 
 		[TestMethod]
@@ -147,18 +147,20 @@
 			productReference.Reference.Id.Should().NotBe(orderReference.Reference.Id);
 			productReference.Reference.Id.Should().MatchRegex("^[a-zA-Z0-9\\.\\-_]+$");
 			orderReference.Reference.Id.Should().MatchRegex("^[a-zA-Z0-9\\.\\-_]+$");
+			productReference.Reference.Id.Should().Contain(typeof(TestFiles.CollectionResponse<>).FullName!.Split('`')[0]);
+			orderReference.Reference.Id.Should().Contain(typeof(TestFiles.CollectionResponse<>).FullName!.Split('`')[0]);
 
 			var productSchema = GetComponentSchema(doc, productReference);
 			var productItems = GetCollectionItemsSchema(
 				productSchema,
 				nameof(TestFiles.CollectionResponse<TestFiles.Product>.Items));
-			productItems.Reference.Id.Should().Be(nameof(TestFiles.Product));
+			productItems.Reference.Id.Should().Be(typeof(TestFiles.Product).FullName);
 
 			var orderSchema = GetComponentSchema(doc, orderReference);
 			var orderItems = GetCollectionItemsSchema(
 				orderSchema,
 				nameof(TestFiles.CollectionResponse<TestFiles.Order>.Items));
-			orderItems.Reference.Id.Should().Be(nameof(TestFiles.Order));
+			orderItems.Reference.Id.Should().Be(typeof(TestFiles.Order).FullName);
 		}
 
 		private static OpenApiSchema GetComponentSchema(OpenApiDocument doc, OpenApiSchemaReference reference)

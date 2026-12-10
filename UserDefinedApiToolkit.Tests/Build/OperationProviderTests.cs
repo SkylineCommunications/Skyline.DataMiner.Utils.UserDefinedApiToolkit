@@ -177,13 +177,13 @@
 			var productItems = GetCollectionItemsSchema(
 				productSchema,
 				nameof(TestFiles.CollectionResponse<TestFiles.Product>.Items));
-			productItems.Reference.Id.Should().Be(nameof(TestFiles.Product));
+			productItems.Reference.Id.Should().Be(typeof(TestFiles.Product).FullName);
 
 			var orderSchema = GetComponentSchema(doc, orderReference);
 			var orderItems = GetCollectionItemsSchema(
 				orderSchema,
 				nameof(TestFiles.CollectionResponse<TestFiles.Order>.Items));
-			orderItems.Reference.Id.Should().Be(nameof(TestFiles.Order));
+			orderItems.Reference.Id.Should().Be(typeof(TestFiles.Order).FullName);
 		}
 
 		private static OpenApiSchemaReference GetResponseSchemaReference(OpenApiOperation operation)

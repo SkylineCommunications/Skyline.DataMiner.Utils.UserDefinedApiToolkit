@@ -108,9 +108,7 @@
 				return existingName;
 			}
 
-			var preferredName = type.IsGenericType
-				? SanitizeComponentName(GetTypeIdentity(type))
-				: SanitizeComponentName(type.Name);
+			var preferredName = SanitizeComponentName(GetTypeIdentity(type));
 
 			var componentName = preferredName;
 			if (_typesByComponentName.TryGetValue(componentName, out var existingTypeKey) &&
