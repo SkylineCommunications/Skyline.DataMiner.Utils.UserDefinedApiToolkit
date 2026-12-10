@@ -38,7 +38,7 @@
 			var doc = OpenApiGenerator.Create(controllers, log);
 			doc.Info.Title = projectName ?? "User Defined API";
 			doc.Info.Version = projectVersion ?? "1.0.0";
-			if (!string.IsNullOrWhiteSpace(projectDescription))
+			if (!String.IsNullOrWhiteSpace(projectDescription))
 			{
 				doc.Info.Description = projectDescription;
 			}

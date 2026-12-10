@@ -15,7 +15,7 @@
 	[TestClass]
 	public sealed class OpenApiTaskTests
 	{
-		private string _outputPath = string.Empty;
+		private string _outputPath = String.Empty;
 
 		[TestInitialize]
 		public void TestInitialize()
@@ -54,7 +54,7 @@
 				ProjectName = "UserDefinedApiToolkit.Tests",
 				ProjectVersion = "1.0.0",
 				ProjectDescription = description,
-				References = references
+				References = references,
 			};
 
 			if (format != null)

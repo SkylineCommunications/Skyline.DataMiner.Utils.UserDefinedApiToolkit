@@ -4,7 +4,7 @@
 
 	public class SampleDto
 	{
-		public string Name { get; set; } = string.Empty;
+		public string Name { get; set; } = String.Empty;
 
 		public int Count { get; set; }
 	}
@@ -17,6 +17,7 @@
 		/// Gets a sample by its identifier.
 		/// </summary>
 		/// <param name="id">The identifier of the sample.</param>
+		/// <returns></returns>
 		[HttpGet]
 		[Produces("application/json")]
 		public ApiResult<SampleDto, string> GetById([FromQuery] int id)

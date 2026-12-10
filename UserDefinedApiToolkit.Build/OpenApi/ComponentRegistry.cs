@@ -28,7 +28,10 @@
 		/// <returns>The OpenAPI schema for <paramref name="type"/>, or <c>null</c> if <paramref name="type"/> is <c>null</c>.</returns>
 		public IOpenApiSchema? GetOrRegisterSchema(Type type)
 		{
-			if (type is null) return null;
+			if (type is null)
+			{
+				return null;
+			}
 
 			// Collections — return array schema, recurse for the element type
 			if (type.IsArray || IsGenericCollection(type))
@@ -43,9 +46,15 @@
 
 			// Leaf types (primitives, enums, guid, timespan, sdm object references) — inline, no registration needed.
 			var leafSchema = ComponentFactory.Create(type);
-			if (leafSchema != null) return leafSchema;
+			if (leafSchema != null)
+			{
+				return leafSchema;
+			}
 
-			if (!type.IsClass) return null;
+			if (!type.IsClass)
+			{
+				return null;
+			}
 
 			// Reserve the slot before recursing into properties, so self-referencing types resolve to a $ref instead of recursing infinitely.
 			var typeKey = GetTypeKey(type);

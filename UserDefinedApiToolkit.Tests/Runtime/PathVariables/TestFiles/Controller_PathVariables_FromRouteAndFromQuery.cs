@@ -11,7 +11,7 @@
 	public class Controller_PathVariables_FromRouteAndFromQuery : ControllerBase
 	{
 		[HttpGet("{id}")]
-		public IApiResult GetById([FromRoute] [FromQuery] int id)
+		public IApiResult GetById([FromRoute][FromQuery] int id)
 		{
 			return Ok(id);
 		}

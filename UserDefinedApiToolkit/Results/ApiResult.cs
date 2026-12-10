@@ -22,14 +22,20 @@ namespace Skyline.DataMiner.Utils.UserDefinedApiToolkit
 		/// </summary>
 		/// <param name="result">The result to wrap.</param>
 		/// <returns>An <see cref="ApiResult{TSuccess}"/> wrapping <paramref name="result"/>.</returns>
-		public static implicit operator ApiResult<TSuccess>(ObjectResult<TSuccess> result) => new ApiResult<TSuccess>(result);
+		public static implicit operator ApiResult<TSuccess>(ObjectResult<TSuccess> result)
+		{
+			return new ApiResult<TSuccess>(result);
+		}
 
 		/// <summary>
 		/// Implicitly wraps a status-code-only <see cref="StatusCodeResult"/>.
 		/// </summary>
 		/// <param name="result">The result to wrap.</param>
 		/// <returns>An <see cref="ApiResult{TSuccess}"/> wrapping <paramref name="result"/>.</returns>
-		public static implicit operator ApiResult<TSuccess>(StatusCodeResult result) => new ApiResult<TSuccess>(result);
+		public static implicit operator ApiResult<TSuccess>(StatusCodeResult result)
+		{
+			return new ApiResult<TSuccess>(result);
+		}
 
 		/// <inheritdoc/>
 		public void ExecuteResult(ApiContext context) => _inner.ExecuteResult(context);
@@ -65,7 +71,9 @@ namespace Skyline.DataMiner.Utils.UserDefinedApiToolkit
 		/// <param name="result">The result to wrap.</param>
 		/// <returns>An <see cref="ApiResult{TSuccess, TError}"/> wrapping <paramref name="result"/>.</returns>
 		public static implicit operator ApiResult<TSuccess, TError>(ObjectResult<TSuccess> result)
-			=> new ApiResult<TSuccess, TError>(result);
+		{
+			return new ApiResult<TSuccess, TError>(result);
+		}
 
 		/// <summary>
 		/// Implicitly wraps an <see cref="ObjectResult{T}"/> of type <typeparamref name="TError"/>.
@@ -73,7 +81,9 @@ namespace Skyline.DataMiner.Utils.UserDefinedApiToolkit
 		/// <param name="result">The result to wrap.</param>
 		/// <returns>An <see cref="ApiResult{TSuccess, TError}"/> wrapping <paramref name="result"/>.</returns>
 		public static implicit operator ApiResult<TSuccess, TError>(ObjectResult<TError> result)
-			=> new ApiResult<TSuccess, TError>(result);
+		{
+			return new ApiResult<TSuccess, TError>(result);
+		}
 
 		/// <summary>
 		/// Implicitly wraps a status-code-only <see cref="StatusCodeResult"/>.
@@ -81,7 +91,9 @@ namespace Skyline.DataMiner.Utils.UserDefinedApiToolkit
 		/// <param name="result">The result to wrap.</param>
 		/// <returns>An <see cref="ApiResult{TSuccess, TError}"/> wrapping <paramref name="result"/>.</returns>
 		public static implicit operator ApiResult<TSuccess, TError>(StatusCodeResult result)
-			=> new ApiResult<TSuccess, TError>(result);
+		{
+			return new ApiResult<TSuccess, TError>(result);
+		}
 
 		/// <inheritdoc/>
 		public void ExecuteResult(ApiContext context) => _inner.ExecuteResult(context);
