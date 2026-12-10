@@ -92,5 +92,49 @@ the wildcard scope. The installer checks for matching script XML files before bu
 the toolkit imports afterward. Child builds use the package build's configuration and platform;
 configure package feeds through NuGet configuration so the child restores can use them.
 
+### Installer script
+
+Besides listing the `UdapiProject` items, the package's install script must call
+`installer.InstallUserDefinedApiDefinitions(engine);` so the
+generated definitions are installed. Full example:
+
+```csharp
+using System;
+
+using Skyline.AppInstaller;
+using Skyline.DataMiner.Automation;
+using Skyline.DataMiner.Net.AppPackages;
+
+using Skyline.DataMiner.Utils.UserDefinedApiToolkit.Installer;
+
+/// <summary>
+/// DataMiner Script Class.
+/// </summary>
+internal class Script
+{
+	/// <summary>
+	/// The script entry point.
+	/// </summary>
+	/// <param name="engine">Provides access to the Automation engine.</param>
+	/// <param name="context">Provides access to the installation context.</param>
+	[AutomationEntryPoint(AutomationEntryPointType.Types.InstallAppPackage)]
+	public void Install(IEngine engine, AppInstallContext context)
+	{
+		try
+		{
+			engine.Timeout = new TimeSpan(0, 10, 0);
+			engine.GenerateInformation("Starting installation");
+			var installer = new AppInstaller(Engine.SLNetRaw, context);
+			installer.InstallDefaultContent();
+			installer.InstallUserDefinedApiDefinitions(engine);
+		}
+		catch (Exception e)
+		{
+			engine.ExitFail($"Exception encountered during installation: {e}");
+		}
+	}
+}
+```
+
 For the runtime API guides, see [controllers and routing](controllers-and-routing.md) and
 [configuration and responses](configuration-and-responses.md).
