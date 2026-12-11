@@ -66,7 +66,7 @@
 			route = new RouteInfo
 			{
 				Route = controller.GetRoute(method).Trim('/'),
-				Description = controller.GetMethodDocs(method)?.Summary?.Trim('\r').Replace(Environment.NewLine, " ") ?? string.Empty,
+				Description = controller.GetMethodDocs(method)?.Summary?.Trim('\r').Replace(Environment.NewLine, " ") ?? String.Empty,
 				ActionType = "AutomationScript",
 				InputType = "RawBody",
 			};

@@ -17,8 +17,8 @@ namespace UserDefinedApiToolkit.Tests.Build
 	[TestClass]
 	public sealed class UserDefinedApiToolkitTaskTests
 	{
-		private string _outputPath = string.Empty;
-		private string _scriptXmlPath = string.Empty;
+		private string _outputPath = String.Empty;
+		private string _scriptXmlPath = String.Empty;
 
 		[TestInitialize]
 		public void TestInitialize()
@@ -292,6 +292,7 @@ namespace UserDefinedApiToolkit.Tests.Build
 				RedirectStandardError = true,
 				CreateNoWindow = true,
 			};
+
 			// Nested dotnet builds must also release task assemblies before test cleanup.
 			startInfo.EnvironmentVariables["MSBUILDDISABLENODEREUSE"] = "1";
 			using var process = Process.Start(startInfo);

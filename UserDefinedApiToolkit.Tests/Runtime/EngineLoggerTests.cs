@@ -31,9 +31,9 @@ namespace UserDefinedApiToolkit.Tests.Runtime
 
 			// Act
 			new EngineLogger<EngineLoggerTests>(accessor)
-				.Log(LogLevel.Error, default(EventId), "request failed", exception, (state, error) => state);
+				.Log(LogLevel.Error, default, "request failed", exception, (state, error) => state);
 			new EngineLogger(accessor)
-				.Log(LogLevel.Error, default(EventId), "request failed", exception, (state, error) => state);
+				.Log(LogLevel.Error, default, "request failed", exception, (state, error) => state);
 
 			// Assert
 			engine.Logs.Should().HaveCount(2);

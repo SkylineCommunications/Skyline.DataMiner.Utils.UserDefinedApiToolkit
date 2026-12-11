@@ -44,26 +44,24 @@
 		/// <inheritdoc />
 		public ApiTriggerOutput Run(IEngine engine, ApiTriggerInput apiTriggerInput)
 		{
-			using (var scope = _rootProvider.CreateScope())
+			using var scope = _rootProvider.CreateScope();
+			scope.ServiceProvider
+				.GetRequiredService<IAccessor<IEngine>>()
+				.SetValue(engine);
+			scope.ServiceProvider
+				.GetRequiredService<IAccessor<IConnection>>()
+				.SetValue(engine.GetUserConnection());
+
+			var apiContext = new ApiContext
 			{
-				scope.ServiceProvider
-					.GetRequiredService<IAccessor<IEngine>>()
-					.SetValue(engine);
-				scope.ServiceProvider
-					.GetRequiredService<IAccessor<IConnection>>()
-					.SetValue(engine.GetUserConnection());
+				Request = apiTriggerInput,
+				Response = new ApiTriggerOutput(),
+				InputConverters = _inputConverters,
+				OutputConverters = _outputConverters,
+			};
 
-				var apiContext = new ApiContext
-				{
-					Request = apiTriggerInput,
-					Response = new ApiTriggerOutput(),
-					InputConverters = _inputConverters,
-					OutputConverters = _outputConverters,
-				};
-
-				BuildPipeline(scope.ServiceProvider).Invoke(apiContext);
-				return apiContext.Response;
-			}
+			BuildPipeline(scope.ServiceProvider).Invoke(apiContext);
+			return apiContext.Response;
 		}
 
 		private ApiPipeline BuildPipeline(IServiceProvider services)

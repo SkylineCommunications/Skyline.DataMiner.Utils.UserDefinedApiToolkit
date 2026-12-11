@@ -28,21 +28,15 @@
 
 		private static MessageImportance ToMessageImportance(BuildLogLevel level)
 		{
-			switch (level)
+			return level switch
 			{
 				// Per-item detail (e.g. one line per registered route) is only useful for
 				// troubleshooting, not for every developer's default build output, so it's
 				// only visible with -verbosity:detailed/diagnostic.
-				case BuildLogLevel.Detail:
-					return MessageImportance.Low;
-
-				case BuildLogLevel.Important:
-					return MessageImportance.High;
-
-				case BuildLogLevel.Summary:
-				default:
-					return MessageImportance.Normal;
-			}
+				BuildLogLevel.Detail => MessageImportance.Low,
+				BuildLogLevel.Important => MessageImportance.High,
+				_ => MessageImportance.Normal,
+			};
 		}
 	}
 }

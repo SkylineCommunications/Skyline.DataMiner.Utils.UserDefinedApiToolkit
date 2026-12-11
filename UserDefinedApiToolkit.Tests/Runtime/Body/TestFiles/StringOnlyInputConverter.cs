@@ -5,7 +5,7 @@
 	using Skyline.DataMiner.Utils.UserDefinedApiToolkit;
 
 	/// <summary>
-	/// Test-only <see cref="IInputConverter"/> that only claims to support <see cref="string"/>,
+	/// Test-only <see cref="IInputConverter"/> that only claims to support <see cref="String"/>,
 	/// used to force <c>RouteHandlerInfo.HandleBodyParam</c> down its "no converter found" fallback
 	/// path for non-string parameter types.
 	/// </summary>

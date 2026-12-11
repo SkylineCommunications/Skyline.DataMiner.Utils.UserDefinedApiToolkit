@@ -48,10 +48,25 @@
 				return primitive;
 			}
 
-			if (TryCreateGuidSchema(type, out var guidSchema)) return guidSchema;
-			if (TryCreateTimeSpanSchema(type, out var timeSpanSchema)) return timeSpanSchema;
-			if (TryCreateEnumSchema(type, out var enumSchema)) return enumSchema;
-			if (TryCreateSdmObjectReferenceSchema(type, out var sdmSchema)) return sdmSchema;
+			if (TryCreateGuidSchema(type, out var guidSchema))
+			{
+				return guidSchema;
+			}
+
+			if (TryCreateTimeSpanSchema(type, out var timeSpanSchema))
+			{
+				return timeSpanSchema;
+			}
+
+			if (TryCreateEnumSchema(type, out var enumSchema))
+			{
+				return enumSchema;
+			}
+
+			if (TryCreateSdmObjectReferenceSchema(type, out var sdmSchema))
+			{
+				return sdmSchema;
+			}
 
 			return null;
 		}

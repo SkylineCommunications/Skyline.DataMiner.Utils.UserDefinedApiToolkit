@@ -6,14 +6,14 @@
 	// Parameter references its owning Profile back via Parent.
 	public class Profile
 	{
-		public string Name { get; set; } = string.Empty;
+		public string Name { get; set; } = String.Empty;
 
 		public List<Parameter> Parameters { get; set; } = new List<Parameter>();
 	}
 
 	public class Parameter
 	{
-		public string Key { get; set; } = string.Empty;
+		public string Key { get; set; } = String.Empty;
 
 		public Profile Parent { get; set; } = new Profile();
 	}

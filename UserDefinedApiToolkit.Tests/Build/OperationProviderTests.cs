@@ -146,5 +146,67 @@
 			success.Should().BeTrue();
 			operation.Parameters.Should().ContainSingle(p => p.Name == "id" && p.In == ParameterLocation.Path);
 		}
+
+		[TestMethod]
+		public void TryGetOperations_ClosedGenericResponses_UseDistinctReferencesWithCorrectItemTypes()
+		{
+			var doc = new OpenApiDocument
+			{
+				Components = new OpenApiComponents
+				{
+					Schemas = new Dictionary<string, IOpenApiSchema>(),
+				},
+			};
+			var provider = new OperationProvider(new ComponentRegistry(doc));
+			var unit = new ControllerUnit(typeof(TestFiles.GenericResponseController), null);
+
+			var productMethod = typeof(TestFiles.GenericResponseController)
+				.GetMethod(nameof(TestFiles.GenericResponseController.GetProducts));
+			var orderMethod = typeof(TestFiles.GenericResponseController)
+				.GetMethod(nameof(TestFiles.GenericResponseController.GetOrders));
+
+			provider.TryGetOperations(unit, productMethod!, out _, out var productOperation).Should().BeTrue();
+			provider.TryGetOperations(unit, orderMethod!, out _, out var orderOperation).Should().BeTrue();
+
+			var productReference = GetResponseSchemaReference(productOperation);
+			var orderReference = GetResponseSchemaReference(orderOperation);
+
+			productReference.Reference.Id.Should().NotBe(orderReference.Reference.Id);
+
+			var productSchema = GetComponentSchema(doc, productReference);
+			var productItems = GetCollectionItemsSchema(
+				productSchema,
+				nameof(TestFiles.CollectionResponse<TestFiles.Product>.Items));
+			productItems.Reference.Id.Should().Be(typeof(TestFiles.Product).FullName);
+
+			var orderSchema = GetComponentSchema(doc, orderReference);
+			var orderItems = GetCollectionItemsSchema(
+				orderSchema,
+				nameof(TestFiles.CollectionResponse<TestFiles.Order>.Items));
+			orderItems.Reference.Id.Should().Be(typeof(TestFiles.Order).FullName);
+		}
+
+		private static OpenApiSchemaReference GetResponseSchemaReference(OpenApiOperation operation)
+		{
+			var response = operation.Responses!["200"]!;
+			var mediaType = response.Content!["application/json"]!;
+
+			return mediaType.Schema
+				.Should().BeOfType<OpenApiSchemaReference>().Subject;
+		}
+
+		private static OpenApiSchema GetComponentSchema(OpenApiDocument doc, OpenApiSchemaReference reference)
+		{
+			var componentName = reference.Reference.Id;
+			componentName.Should().NotBeNullOrEmpty();
+
+			return doc.Components!.Schemas![componentName!].Should().BeOfType<OpenApiSchema>().Subject;
+		}
+
+		private static OpenApiSchemaReference GetCollectionItemsSchema(OpenApiSchema schema, string propertyName)
+		{
+			var arraySchema = schema.Properties![propertyName].Should().BeOfType<OpenApiSchema>().Subject;
+			return arraySchema.Items.Should().BeOfType<OpenApiSchemaReference>().Subject;
+		}
 	}
 }

@@ -13,13 +13,27 @@
 			{
 				switch (TypeHelper.GetAttributeName(attr))
 				{
-					case "HttpGetAttribute": httpMethod = HttpMethod.Get; return true;
-					case "HttpPostAttribute": httpMethod = HttpMethod.Post; return true;
-					case "HttpPutAttribute": httpMethod = HttpMethod.Put; return true;
-					case "HttpDeleteAttribute": httpMethod = HttpMethod.Delete; return true;
-					case "HttpPatchAttribute": httpMethod = new HttpMethod("PATCH"); return true;
-					case "HttpHeadAttribute": httpMethod = HttpMethod.Head; return true;
-					case "HttpOptionsAttribute": httpMethod = HttpMethod.Options; return true;
+					case "HttpGetAttribute":
+						httpMethod = HttpMethod.Get;
+						return true;
+					case "HttpPostAttribute":
+						httpMethod = HttpMethod.Post;
+						return true;
+					case "HttpPutAttribute":
+						httpMethod = HttpMethod.Put;
+						return true;
+					case "HttpDeleteAttribute":
+						httpMethod = HttpMethod.Delete;
+						return true;
+					case "HttpPatchAttribute":
+						httpMethod = new HttpMethod("PATCH");
+						return true;
+					case "HttpHeadAttribute":
+						httpMethod = HttpMethod.Head;
+						return true;
+					case "HttpOptionsAttribute":
+						httpMethod = HttpMethod.Options;
+						return true;
 				}
 			}
 

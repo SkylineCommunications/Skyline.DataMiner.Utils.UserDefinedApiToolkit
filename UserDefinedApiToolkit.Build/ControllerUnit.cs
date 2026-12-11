@@ -121,19 +121,11 @@
 
 		private static bool IsHttpMethodAttributeName(string? name)
 		{
-			switch (name)
+			return name switch
 			{
-				case "HttpGetAttribute":
-				case "HttpPostAttribute":
-				case "HttpPutAttribute":
-				case "HttpDeleteAttribute":
-				case "HttpPatchAttribute":
-				case "HttpHeadAttribute":
-				case "HttpOptionsAttribute":
-					return true;
-				default:
-					return false;
-			}
+				"HttpGetAttribute" or "HttpPostAttribute" or "HttpPutAttribute" or "HttpDeleteAttribute" or "HttpPatchAttribute" or "HttpHeadAttribute" or "HttpOptionsAttribute" => true,
+				_ => false,
+			};
 		}
 
 		private static string CombineRoutes(string? controllerTemplate, string? methodTemplate)

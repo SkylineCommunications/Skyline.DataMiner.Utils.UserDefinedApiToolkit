@@ -10,7 +10,7 @@
 		[TestMethod]
 		public void PublicApiShouldNotContainUnshippedEntries()
 		{
-			using Stream? stream = typeof(PublicApiTests).Assembly.GetManifestResourceStream("PublicAPI.Unshipped.txt");
+			using var stream = typeof(PublicApiTests).Assembly.GetManifestResourceStream("PublicAPI.Unshipped.txt");
 
 			if (stream is null)
 			{

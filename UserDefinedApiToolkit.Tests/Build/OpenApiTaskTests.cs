@@ -15,7 +15,7 @@
 	[TestClass]
 	public sealed class OpenApiTaskTests
 	{
-		private string _outputPath = string.Empty;
+		private string _outputPath = String.Empty;
 
 		[TestInitialize]
 		public void TestInitialize()
@@ -54,7 +54,7 @@
 				ProjectName = "UserDefinedApiToolkit.Tests",
 				ProjectVersion = "1.0.0",
 				ProjectDescription = description,
-				References = references
+				References = references,
 			};
 
 			if (format != null)
@@ -114,6 +114,23 @@
 
 			var content = File.ReadAllText(filePath);
 			content.Should().Contain("\"/v1/sample\"");
+		}
+
+		[TestMethod]
+		public void Execute_StringKeyedDictionary_GeneratesObjectSchemaWithAdditionalProperties()
+		{
+			var task = CreateTask(_outputPath, "json");
+
+			task.Execute().Should().BeTrue();
+
+			var content = File.ReadAllText(Path.Combine(_outputPath, "openapi", "openapi.json"));
+			var propertyStart = content.IndexOf("\"CategoryStats\"", StringComparison.Ordinal);
+			var nextPropertyStart = content.IndexOf("\"Items\"", propertyStart, StringComparison.Ordinal);
+			var propertyContent = content.Substring(propertyStart, nextPropertyStart - propertyStart);
+
+			propertyContent.Should().Contain("\"type\": \"object\"");
+			propertyContent.Should().Contain("\"additionalProperties\"");
+			propertyContent.Should().NotContain("\"type\": \"array\"");
 		}
 
 		[TestMethod]

@@ -109,8 +109,15 @@
 			// Priority 2: read generic type args from ApiResult<TSuccess> / ApiResult<TSuccess, TError>
 			var (successType, errorType) = TypeHelper.GetResultTypes(method.ReturnType);
 
-			if (successType != null) AddResponse(responses, 200, successType, contentTypes);
-			if (errorType != null) AddResponse(responses, 400, errorType, contentTypes);
+			if (successType != null)
+			{
+				AddResponse(responses, 200, successType, contentTypes);
+			}
+
+			if (errorType != null)
+			{
+				AddResponse(responses, 400, errorType, contentTypes);
+			}
 
 			return responses;
 		}

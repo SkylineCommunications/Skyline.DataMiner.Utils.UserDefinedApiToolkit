@@ -23,7 +23,7 @@
 
 		public int ColumnNumberOfTaskNode => 0;
 
-		public string ProjectFileOfTaskNode => string.Empty;
+		public string ProjectFileOfTaskNode => String.Empty;
 
 		public bool BuildProjectFile(string projectFileName, string[] targetNames, IDictionary globalProperties, IDictionary targetOutputs)
 		{
