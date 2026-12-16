@@ -44,7 +44,6 @@
 		<PackageReference Include="Newtonsoft.Json" />
 		<PackageReference Include="Skyline.DataMiner.Core.AppPackageInstaller" />
 		<PackageReference Include="Skyline.DataMiner.Dev.Automation" />
-		<PackageReference Include="Skyline.DataMiner.Utils.SecureCoding" />
 	</ItemGroup>
 
 	<Import Project="..\UserDefinedApiToolkit.Installer.Shared\UserDefinedApiToolkit.Installer.Shared.projitems" Label="Shared" />

@@ -5,6 +5,8 @@
 	using System.IO;
 	using System.Linq;
 
+	using Newtonsoft.Json;
+
 	using Skyline.AppInstaller;
 	using Skyline.DataMiner.Net;
 	using Skyline.DataMiner.Net.Apps.UserDefinableApis;
@@ -12,8 +14,6 @@
 	using Skyline.DataMiner.Net.Helper;
 	using Skyline.DataMiner.Net.ManagerStore;
 	using Skyline.DataMiner.Net.Messages.SLDataGateway;
-	using Skyline.DataMiner.Utils.SecureCoding.SecureIO;
-	using Skyline.DataMiner.Utils.SecureCoding.SecureSerialization.Json.Newtonsoft;
 	using Skyline.DataMiner.Utils.UserDefinedApiToolkit.Installer.Shared;
 
 	internal class UdapiInstaller
@@ -31,7 +31,7 @@
 
 		public void InstallUserDefinedApiDefinitions()
 		{
-			var udapiDir = SecurePath.ConstructSecurePath(_setupContentDir, "UDAPI");
+			var udapiDir = Path.Combine(_setupContentDir, "UDAPI");
 			if (!Directory.Exists(udapiDir))
 			{
 				_installer.Log($"No user-defined API definitions found at {GetRelativePath(_setupContentDir, udapiDir)}.");
@@ -48,15 +48,15 @@
 
 		private void InstallUserDefinedApiDefinitions(string path)
 		{
-			var filePath = SecurePath.CreateSecurePath(path);
-			if (!File.Exists(filePath))
+			if (!File.Exists(path))
 			{
 				_installer.Log($"No user-defined API definitions found at {path}.");
 				return;
 			}
 
-			var installJsonContent = File.ReadAllText(filePath);
-			var installJson = SecureNewtonsoftDeserialization.DeserializeObject<UdapiInfo>(installJsonContent);
+			var installJsonContent = File.ReadAllText(path);
+			var installJson = JsonConvert.DeserializeObject<UdapiInfo>(installJsonContent)
+				?? throw new JsonSerializationException("The user-defined API definitions JSON resolved to null.");
 			Import(installJson);
 		}
 

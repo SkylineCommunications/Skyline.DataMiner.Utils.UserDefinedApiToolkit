@@ -19,10 +19,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Remove="Skyline.DataMiner.Utils.SecureCoding.Analyzers" />
-	</ItemGroup>
-
-	<ItemGroup>
 		<ProjectReference Include="$(RootDir)\UserDefinedApiToolkit\UserDefinedApiToolkit.csproj" />
 		<ProjectReference Include="$(RootDir)\UserDefinedApiToolkit.Build\UserDefinedApiToolkit.Build.csproj" />
 	</ItemGroup>
