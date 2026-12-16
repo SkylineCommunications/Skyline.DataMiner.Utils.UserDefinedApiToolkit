@@ -8,7 +8,6 @@ namespace Skyline.DataMiner.Utils.UserDefinedApiToolkit
 	using Newtonsoft.Json.Linq;
 
 	using Skyline.DataMiner.Net.Apps.UserDefinableApis.Actions;
-	using Skyline.DataMiner.Utils.SecureCoding.SecureSerialization.Json.Newtonsoft;
 
 	/// <summary>
 	/// Provides helpers for creating DataMiner API trigger inputs.
@@ -23,6 +22,7 @@ namespace Skyline.DataMiner.Utils.UserDefinedApiToolkit
 				new QueryParametersConverter(),
 			},
 			DateParseHandling = DateParseHandling.None,
+			CheckAdditionalContent = true,
 		};
 
 		/// <summary>
@@ -41,7 +41,7 @@ namespace Skyline.DataMiner.Utils.UserDefinedApiToolkit
 				throw new ArgumentNullException(nameof(json));
 			}
 
-			return SecureNewtonsoftDeserialization.DeserializeObject<ApiTriggerInput>(json, Settings)
+			return JsonConvert.DeserializeObject<ApiTriggerInput>(json, Settings)
 				?? throw new JsonSerializationException("The API trigger input JSON resolved to null.");
 		}
 

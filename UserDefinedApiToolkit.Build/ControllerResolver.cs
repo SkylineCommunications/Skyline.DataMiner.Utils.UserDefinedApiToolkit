@@ -7,7 +7,6 @@
 	using System.Reflection;
 	using System.Xml.Linq;
 
-	using Skyline.DataMiner.Utils.SecureCoding.SecureIO;
 	using Skyline.DataMiner.Utils.UserDefinedApiToolkit.Build.Logging;
 
 	internal class ControllerResolver : IDisposable
@@ -65,7 +64,7 @@
 
 		private static XDocument? LoadXmlDocs(string? documentationFile)
 		{
-			if (String.IsNullOrEmpty(documentationFile) || !documentationFile.IsPathValid() || !File.Exists(documentationFile))
+			if (String.IsNullOrEmpty(documentationFile) || !File.Exists(documentationFile))
 			{
 				return null;
 			}

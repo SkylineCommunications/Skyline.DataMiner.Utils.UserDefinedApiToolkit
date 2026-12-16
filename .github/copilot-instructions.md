@@ -24,9 +24,8 @@ behavior (attributes, builder methods, return helpers).
 - Test project uses MSTest + FluentAssertions, targets `PlatformTarget x86` (the main project
   builds `AnyCPU`, so an `MSB3270` architecture-mismatch warning during build/test is expected
   and not a regression).
-- StyleCop analyzers and `Skyline.DataMiner.Utils.SecureCoding.Analyzers` run as part of the build
-  (via `Directory.Build.props`); expect/allow existing `SA*`/`SLC_SC*` warnings but don't introduce
-  new ones in code you touch.
+- StyleCop analyzers run as part of the build (via `Directory.Build.props`); expect/allow existing
+  `SA*` warnings but don't introduce new ones in code you touch.
 - CI (GitHub Actions `Internal.yml`/`Public.yml`) delegates to the shared
   `SkylineCommunications/_ReusableWorkflows` master workflow — there are no repo-local lint/test
   scripts beyond the `dotnet` commands above.
